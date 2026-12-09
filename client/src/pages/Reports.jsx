@@ -66,7 +66,7 @@ export default function Reports() {
         ) : (
           <div className="flex h-48 items-end gap-1 overflow-x-auto">
             {buckets.map((b) => (
-              <div key={b.date} className="flex h-full min-w-8 flex-1 flex-col justify-end text-center text-xs">
+              <div key={b.date} className="flex h-full min-w-12 flex-1 flex-col justify-end text-center text-xs whitespace-nowrap">
                 <span>{b.count}</span>
                 <div className="rounded-t bg-slate-700" style={{ height: `${(b.count / max) * 80}%` }} />
                 <span className="mt-1 text-slate-500">{label(b.date, period)}</span>
@@ -83,7 +83,8 @@ export default function Reports() {
         ) : sources.length === 0 ? (
           <p className="text-slate-500">No leads yet.</p>
         ) : (
-          <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-80 text-left text-sm">
             <thead className="text-slate-500">
               <tr>
                 <th className="py-2">Source</th>
@@ -103,6 +104,7 @@ export default function Reports() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
     </>

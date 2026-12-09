@@ -12,7 +12,7 @@ export default function Layout({ operator, onLogout }) {
     <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
       <aside className="flex flex-wrap items-center gap-3 bg-slate-900 p-4 text-white md:w-56 md:flex-col md:items-stretch">
         <h1 className="font-bold">Lead Manager</h1>
-        <nav className="flex gap-1 md:flex-col">
+        <nav className="flex flex-wrap gap-1 md:flex-col">
           {links.map((link) => (
             <NavLink
               key={link.to}

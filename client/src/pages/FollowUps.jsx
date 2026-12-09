@@ -47,7 +47,7 @@ export default function FollowUps() {
           <button
             key={tab.value}
             onClick={() => setWhen(tab.value)}
-            className={`cursor-pointer rounded px-3 py-1 text-sm ${
+            className={`cursor-pointer rounded px-3 py-2 text-sm ${
               when === tab.value ? 'bg-slate-900 text-white' : 'bg-white shadow'
             }`}
           >
@@ -77,7 +77,7 @@ export default function FollowUps() {
                 </p>
               </div>
               {!f.done && (
-                <button onClick={() => markDone(f._id)} className="cursor-pointer text-sm text-blue-700 underline">
+                <button onClick={() => markDone(f._id)} className="cursor-pointer py-2 text-sm text-blue-700 underline">
                   Mark done
                 </button>
               )}

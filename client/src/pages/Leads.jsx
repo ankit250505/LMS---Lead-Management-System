@@ -61,14 +61,15 @@ export default function Leads() {
   const isFiltered = Object.values(applied).some(Boolean);
 
   const actions = (lead) => (
-    <div className="flex gap-3 text-sm">
-      <Link to={`/leads/${lead._id}`} className="text-blue-700 underline">
+    // py-2 makes each link a comfortable tap target on a phone
+    <div className="flex gap-4 text-sm">
+      <Link to={`/leads/${lead._id}`} className="py-2 text-blue-700 underline">
         View
       </Link>
-      <Link to={`/leads/${lead._id}/edit`} className="text-blue-700 underline">
+      <Link to={`/leads/${lead._id}/edit`} className="py-2 text-blue-700 underline">
         Edit
       </Link>
-      <button onClick={() => remove(lead)} className="cursor-pointer text-red-700 underline">
+      <button onClick={() => remove(lead)} className="cursor-pointer py-2 text-red-700 underline">
         Delete
       </button>
     </div>
@@ -142,8 +143,8 @@ export default function Leads() {
 
       {leads?.length > 0 && (
         <>
-          {/* Phones: one card per lead */}
-          <ul className="space-y-3 md:hidden">
+          {/* Phones and tablets: one card per lead (a 7-column table is too tight beside the sidebar) */}
+          <ul className="space-y-3 lg:hidden">
             {leads.map((lead) => (
               <li key={lead._id} className="space-y-1 rounded-lg bg-white p-4 shadow">
                 <div className="flex items-center justify-between">
@@ -160,7 +161,7 @@ export default function Leads() {
           </ul>
 
           {/* Larger screens: a table */}
-          <table className="hidden w-full overflow-hidden rounded-lg bg-white text-left text-sm shadow md:table">
+          <table className="hidden w-full overflow-hidden rounded-lg bg-white text-left text-sm shadow lg:table">
             <thead className="bg-slate-100 text-slate-600">
               <tr>
                 {['Name', 'Mobile', 'Course / service', 'Source', 'Status', 'Added', ''].map((heading) => (
@@ -183,7 +184,7 @@ export default function Leads() {
                   <td className="p-3">
                     <StatusBadge status={lead.status} />
                   </td>
-                  <td className="p-3">{new Date(lead.createdAt).toLocaleDateString()}</td>
+                  <td className="p-3">{new Date(lead.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}</td>
                   <td className="p-3">{actions(lead)}</td>
                 </tr>
               ))}

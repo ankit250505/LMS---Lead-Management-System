@@ -143,7 +143,7 @@ export default function LeadDetail() {
                     {f.note && <p className="text-slate-600">{f.note}</p>}
                   </div>
                   {!f.done && (
-                    <button onClick={() => markDone(f._id)} className="cursor-pointer text-blue-700 underline">
+                    <button onClick={() => markDone(f._id)} className="cursor-pointer py-2 text-blue-700 underline">
                       Mark done
                     </button>
                   )}
