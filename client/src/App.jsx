@@ -9,6 +9,7 @@ import Leads from './pages/Leads.jsx';
 import LeadForm from './pages/LeadForm.jsx';
 import LeadDetail from './pages/LeadDetail.jsx';
 import FollowUps from './pages/FollowUps.jsx';
+import Reports from './pages/Reports.jsx';
 
 export default function App() {
   // undefined = still checking, null = logged out
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/leads/:id" element={<LeadDetail />} />
           <Route path="/leads/:id/edit" element={<LeadForm />} />
           <Route path="/followups" element={<FollowUps />} />
+          <Route path="/reports" element={<Reports />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

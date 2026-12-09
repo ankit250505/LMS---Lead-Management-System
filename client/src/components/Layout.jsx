@@ -4,6 +4,7 @@ const links = [
   { to: '/', label: 'Dashboard' },
   { to: '/leads', label: 'Leads' },
   { to: '/followups', label: 'Follow-ups' },
+  { to: '/reports', label: 'Reports' },
 ];
 
 export default function Layout({ operator, onLogout }) {
