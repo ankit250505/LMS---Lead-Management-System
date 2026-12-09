@@ -9,6 +9,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   if (!res.ok) {
     const error = new Error(data.message || 'Cannot reach the server');
     error.status = res.status;
+    error.errors = data.errors; // one message per form field, when the server sends them
     throw error;
   }
   return data;

@@ -5,6 +5,8 @@ import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Leads from './pages/Leads.jsx';
+import LeadForm from './pages/LeadForm.jsx';
 
 export default function App() {
   // undefined = still checking, null = logged out
@@ -33,6 +35,9 @@ export default function App() {
       <Route element={<ProtectedRoute operator={operator} />}>
         <Route element={<Layout operator={operator} onLogout={logout} />}>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/leads" element={<Leads />} />
+          <Route path="/leads/new" element={<LeadForm />} />
+          <Route path="/leads/:id/edit" element={<LeadForm />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

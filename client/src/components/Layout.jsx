@@ -1,6 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
-const links = [{ to: '/', label: 'Dashboard' }];
+const links = [
+  { to: '/', label: 'Dashboard' },
+  { to: '/leads', label: 'Leads' },
+];
 
 export default function Layout({ operator, onLogout }) {
   return (
@@ -12,7 +15,7 @@ export default function Layout({ operator, onLogout }) {
             <NavLink
               key={link.to}
               to={link.to}
-              end
+              end={link.to === '/'}
               className={({ isActive }) =>
                 `rounded px-3 py-2 ${isActive ? 'bg-slate-700' : 'hover:bg-slate-800'}`
               }
