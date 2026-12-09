@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import Lead, { STATUSES, SOURCES } from '../models/Lead.js';
+import { buildFilter } from '../leadFilter.js';
 
 const router = Router();
 
@@ -23,7 +24,7 @@ router.get('/options', (req, res) => {
 });
 
 router.get('/', async (req, res) => {
-  const leads = await Lead.find({ isDeleted: false }).sort({ createdAt: -1 });
+  const leads = await Lead.find(buildFilter(req.query)).sort({ createdAt: -1 });
   res.json(leads);
 });
 

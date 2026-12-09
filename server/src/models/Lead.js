@@ -5,7 +5,7 @@ export const SOURCES = ['Website', 'Walk-in', 'Referral', 'Social Media', 'Phone
 
 // "+91 98765-43210", "098765 43210" and "9876543210" all become "9876543210",
 // so the same person cannot be saved twice just by typing the number differently.
-function normalizeMobile(value) {
+export function normalizeMobile(value) {
   if (typeof value !== 'string') return value;
   let digits = value.replace(/\D/g, '');
   if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);

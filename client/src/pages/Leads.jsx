@@ -3,28 +3,62 @@ import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
 
+const NO_FILTERS = { q: '', status: '', source: '', course: '', from: '', to: '' };
+const inputClass = 'mt-1 w-full rounded border border-slate-300 bg-white p-2';
+
 export default function Leads() {
   const [leads, setLeads] = useState(null); // null = still loading
+  const [options, setOptions] = useState({ statuses: [], sources: [] });
   const [error, setError] = useState('');
 
-  const load = () =>
-    api('/leads')
-      .then(setLeads)
-      .catch((err) => setError(err.message));
+  const [filters, setFilters] = useState(NO_FILTERS); // what is typed in the boxes
+  const [applied, setApplied] = useState(NO_FILTERS); // what the list is currently filtered by
+  const [version, setVersion] = useState(0); // bumped to reload after a delete
 
   useEffect(() => {
-    load();
+    api('/leads/options').then(setOptions).catch(() => {});
   }, []);
+
+  // Reload whenever the applied filters change
+  useEffect(() => {
+    let ignore = false; // drops an old reply that arrives after a newer one
+    const params = new URLSearchParams(Object.entries(applied).filter(([, value]) => value));
+    api(`/leads?${params}`)
+      .then((data) => {
+        if (!ignore) {
+          setLeads(data);
+          setError('');
+        }
+      })
+      .catch((err) => !ignore && setError(err.message));
+    return () => {
+      ignore = true;
+    };
+  }, [applied, version]);
+
+  const update = (e) => setFilters({ ...filters, [e.target.name]: e.target.value });
+
+  function search(e) {
+    e.preventDefault();
+    setApplied(filters);
+  }
+
+  function reset() {
+    setFilters(NO_FILTERS);
+    setApplied(NO_FILTERS);
+  }
 
   async function remove(lead) {
     if (!window.confirm(`Delete ${lead.name}?`)) return;
     try {
       await api(`/leads/${lead._id}`, { method: 'DELETE' });
-      load();
+      setVersion((v) => v + 1);
     } catch (err) {
       setError(err.message);
     }
   }
+
+  const isFiltered = Object.values(applied).some(Boolean);
 
   const actions = (lead) => (
     <div className="flex gap-3 text-sm">
@@ -46,6 +80,49 @@ export default function Leads() {
         </Link>
       </div>
 
+      <form onSubmit={search} className="mb-4 grid gap-3 rounded-lg bg-white p-4 shadow sm:grid-cols-2 lg:grid-cols-3">
+        <label className="block text-sm sm:col-span-2 lg:col-span-3">
+          Search by name or mobile number
+          <input name="q" value={filters.q} onChange={update} className={inputClass} />
+        </label>
+        <label className="block text-sm">
+          Status
+          <select name="status" value={filters.status} onChange={update} className={inputClass}>
+            <option value="">All</option>
+            {options.statuses.map((status) => (
+              <option key={status}>{status}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm">
+          Source
+          <select name="source" value={filters.source} onChange={update} className={inputClass}>
+            <option value="">All</option>
+            {options.sources.map((source) => (
+              <option key={source}>{source}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm">
+          Course or service
+          <input name="course" value={filters.course} onChange={update} className={inputClass} />
+        </label>
+        <label className="block text-sm">
+          Added from
+          <input type="date" name="from" value={filters.from} onChange={update} className={inputClass} />
+        </label>
+        <label className="block text-sm">
+          Added to
+          <input type="date" name="to" value={filters.to} onChange={update} className={inputClass} />
+        </label>
+        <div className="flex items-end gap-3">
+          <button className="cursor-pointer rounded bg-slate-900 px-4 py-2 text-white">Search</button>
+          <button type="button" onClick={reset} className="cursor-pointer text-slate-600 underline">
+            Reset
+          </button>
+        </div>
+      </form>
+
       {error && (
         <p role="alert" className="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">
           {error}
@@ -53,7 +130,12 @@ export default function Leads() {
       )}
 
       {leads === null && !error && <p className="text-slate-500">Loading...</p>}
-      {leads?.length === 0 && <p className="text-slate-500">No leads yet. Add your first one.</p>}
+      {leads?.length === 0 && (
+        <p className="text-slate-500">
+          {isFiltered ? 'No leads match these filters.' : 'No leads yet. Add your first one.'}
+        </p>
+      )}
+      {leads?.length > 0 && <p className="mb-2 text-sm text-slate-500">{leads.length} lead(s)</p>}
 
       {leads?.length > 0 && (
         <>
