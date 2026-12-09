@@ -7,6 +7,8 @@ import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Leads from './pages/Leads.jsx';
 import LeadForm from './pages/LeadForm.jsx';
+import LeadDetail from './pages/LeadDetail.jsx';
+import FollowUps from './pages/FollowUps.jsx';
 
 export default function App() {
   // undefined = still checking, null = logged out
@@ -37,7 +39,9 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/leads" element={<Leads />} />
           <Route path="/leads/new" element={<LeadForm />} />
+          <Route path="/leads/:id" element={<LeadDetail />} />
           <Route path="/leads/:id/edit" element={<LeadForm />} />
+          <Route path="/followups" element={<FollowUps />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -62,6 +62,9 @@ export default function Leads() {
 
   const actions = (lead) => (
     <div className="flex gap-3 text-sm">
+      <Link to={`/leads/${lead._id}`} className="text-blue-700 underline">
+        View
+      </Link>
       <Link to={`/leads/${lead._id}/edit`} className="text-blue-700 underline">
         Edit
       </Link>
