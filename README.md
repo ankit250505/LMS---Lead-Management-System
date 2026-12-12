@@ -4,6 +4,10 @@ A web app for a single authorised operator to record, track and follow up on lea
 
 **Stack:** React 19 (Vite), Tailwind CSS, Node.js + Express 5, MongoDB (Mongoose).
 
+## Demo video
+
+- [Watch the walkthrough (Google Drive)](https://drive.google.com/file/d/1DxSoJWF4x7ayYdX2f82Hjhy_4seHG6Qf/view?usp=sharing)
+
 ## Features
 
 - **Login:** one operator account, password stored as a bcrypt hash, session in an httpOnly cookie, temporary lock after repeated failed attempts.
