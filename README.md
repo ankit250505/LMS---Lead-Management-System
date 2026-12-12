@@ -16,29 +16,81 @@ A web app for a single authorised operator to record, track and follow up on lea
 
 ## Setup
 
-You need Node.js 20.19 or newer and a MongoDB database (MongoDB Atlas or a local server).
+**You need:** Node.js 20.19 or newer, and a MongoDB database (a free MongoDB Atlas cluster or a local MongoDB).
 
-1. In `server/`, copy `.env.example` to `.env` and fill in your values (database address, a long random `JWT_SECRET`, the operator email and password). Never commit `.env`.
-2. Start the API:
+### 1. Get the code
 
-   ```
-   cd server
-   npm install
-   npm run seed
-   npm run dev
-   ```
+```
+git clone https://github.com/ankit250505/LMS---Lead-Management-System.git
+cd LMS---Lead-Management-System
+```
 
-3. In a second terminal, start the web app:
+### 2. Create a database
 
-   ```
-   cd client
-   npm install
-   npm run dev
-   ```
+Choose one:
 
-4. Open http://localhost:5173 and log in with the operator email and password from `.env`.
+**Option A: MongoDB Atlas (free)**
 
-If you use MongoDB Atlas, your current IP address must be on the cluster's *Network Access* list, or the server cannot connect.
+1. Create a free cluster at https://www.mongodb.com/atlas.
+2. Under *Database Access*, add a database user with a password (letters and numbers are easiest).
+3. Under *Network Access*, add your current IP address.
+4. Click *Connect* > *Drivers* and copy the connection string. It looks like:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/`
+5. Put your user and password into it, and add the database name `lms` at the end:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/lms`
+
+**Option B: local MongoDB**
+
+Install MongoDB Community Server and use `mongodb://localhost:27017/lms`.
+
+### 3. Configure the server
+
+In `server/`, copy `.env.example` to `.env` and fill in your own values:
+
+| Variable | Meaning | Example |
+|---|---|---|
+| `PORT` | Port for the API | `5000` |
+| `MONGO_URI` | Your database connection string from step 2 | `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/lms` |
+| `JWT_SECRET` | A long random string used to sign login tokens | any 32+ random characters |
+| `OPERATOR_EMAIL` | The email you will log in with | `operator@example.com` |
+| `OPERATOR_PASSWORD` | The password you will log in with (8 or more characters) | choose your own |
+
+`.env` holds secrets and is not committed to the repository.
+
+### 4. Start the API
+
+```
+cd server
+npm install
+npm run seed
+npm run dev
+```
+
+`npm run seed` creates the operator account from your `.env`. Run it once on a new database. The server is running when it prints `MongoDB connected` and `API running`.
+
+### 5. Start the web app
+
+In a second terminal:
+
+```
+cd client
+npm install
+npm run dev
+```
+
+### 6. Open the app
+
+Go to http://localhost:5173 and log in with `OPERATOR_EMAIL` and `OPERATOR_PASSWORD`.
+
+### Troubleshooting
+
+| Message | Cause and fix |
+|---|---|
+| `querySrv ENOTFOUND CLUSTER.mongodb.net` | `.env` still has the placeholder. Fill in `MONGO_URI`. |
+| `bad auth` / `Authentication failed` | The user or password in `MONGO_URI` is wrong. |
+| `SSL alert` or server selection timeout (Atlas) | Your IP is not on the *Network Access* list. |
+| Login page cannot reach the server | The API is not running. Start it in `server/`. |
+| `Invalid email or password` | Run `npm run seed` again, then log in with the values in `.env`. |
 
 ## Tests
 
